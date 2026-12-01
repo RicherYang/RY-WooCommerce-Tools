@@ -4,7 +4,7 @@ namespace RY\WooCommerce;
 
 defined('ABSPATH') or exit;
 
-use RY\General\V20261116\AbstractLinkServer;
+use RY\General\V20261201\AbstractLinkServer;
 
 final class LinkServer extends AbstractLinkServer
 {

@@ -1,11 +1,11 @@
 <?php
 
-namespace RY\General\V20261116\Page;
+namespace RY\General\V20261201\Page;
 
 defined('ABSPATH') or exit;
 
-use RY\General\V20261116\AbstractAdminPage;
-use RY\General\V20261116\Logs as LogsUtil;
+use RY\General\V20261201\AbstractAdminPage;
+use RY\General\V20261201\Logs as LogsUtil;
 
 final class Logs extends AbstractAdminPage
 {
@@ -133,13 +133,15 @@ final class Logs extends AbstractAdminPage
         $current_group = sanitize_title(wp_unslash($_GET['group'] ?? ''));
         $current_log = sanitize_title(wp_unslash($_GET['log'] ?? ''));
 
-        if (isset($this->log_list[$current_group], $this->log_list[$current_group][$current_log])) {
-            $current_file = realpath($this->log_path . $this->log_list[$current_group][$current_log]);
-            if (str_starts_with($current_file, $this->log_path)) {
-                header('Content-Type: text/plain');
-                header('Content-Disposition: attachment; filename="' . $this->get_nice_file_name($current_file) . '"');
-                readfile($current_file); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_readfile
-                exit;
+        if (current_user_can('export')) {
+            if (isset($this->log_list[$current_group], $this->log_list[$current_group][$current_log])) {
+                $current_file = realpath($this->log_path . $this->log_list[$current_group][$current_log]);
+                if ($current_file && str_starts_with($current_file, $this->log_path)) {
+                    header('Content-Type: text/plain');
+                    header('Content-Disposition: attachment; filename="' . $this->get_nice_file_name($current_file) . '"');
+                    readfile($current_file); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_readfile
+                    exit;
+                }
             }
         }
     }
@@ -151,26 +153,28 @@ final class Logs extends AbstractAdminPage
         $current_group = sanitize_title(wp_unslash($_GET['group'] ?? ''));
         $current_log = sanitize_title(wp_unslash($_GET['log'] ?? ''));
 
-        if (isset($this->log_list[$current_group], $this->log_list[$current_group][$current_log])) {
-            $current_file = realpath($this->log_path . $this->log_list[$current_group][$current_log]);
-            if (str_starts_with($current_file, $this->log_path)) {
-                if (wp_delete_file($current_file)) {
-                    $this->add_notice('success', __('Delete successful.', 'ry-woocommerce-tools'));
-                    $current_log = '';
+        if (current_user_can('export')) {
+            if (isset($this->log_list[$current_group], $this->log_list[$current_group][$current_log])) {
+                $current_file = realpath($this->log_path . $this->log_list[$current_group][$current_log]);
+                if ($current_file && str_starts_with($current_file, $this->log_path)) {
+                    if (wp_delete_file($current_file)) {
+                        $this->add_notice('success', __('Delete successful.', 'ry-woocommerce-tools'));
+                        $current_log = '';
 
-                    if (count($this->log_list[$current_group]) === 0) {
-                        $current_group = '';
+                        if (count($this->log_list[$current_group]) === 0) {
+                            $current_group = '';
+                        }
+                    } else {
+                        $this->add_notice('error', __('Delete failed.', 'ry-woocommerce-tools'));
                     }
-                } else {
-                    $this->add_notice('error', __('Delete failed.', 'ry-woocommerce-tools'));
-                }
 
-                wp_safe_redirect(add_query_arg([
-                    'page' => 'ry-logs',
-                    'group' => $current_group,
-                    'log' => $current_log,
-                ], admin_url('admin.php')));
-                exit;
+                    wp_safe_redirect(add_query_arg([
+                        'page' => 'ry-logs',
+                        'group' => $current_group,
+                        'log' => $current_log,
+                    ], admin_url('admin.php')));
+                    exit;
+                }
             }
         }
     }

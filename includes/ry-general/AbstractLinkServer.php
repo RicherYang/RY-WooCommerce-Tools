@@ -1,6 +1,6 @@
 <?php
 
-namespace RY\General\V20261116;
+namespace RY\General\V20261201;
 
 defined('ABSPATH') or exit;
 
@@ -12,11 +12,11 @@ abstract class AbstractLinkServer
 
     abstract protected function get_base_info();
 
-    public function send_tracking()
+    public function send_tracking(): void
     {
         @set_time_limit(30);
 
-        $response = wp_remote_post($this->api_url . 'tracking', [
+        wp_remote_post($this->api_url . 'tracking', [
             'timeout' => 20,
             'httpversion' => '1.1',
             'user-agent' => apply_filters('http_headers_useragent', 'RY/' . date('Y.m')),
@@ -32,11 +32,9 @@ abstract class AbstractLinkServer
                 'plugin' => $this->get_plugin_info(),
             ]),
         ]);
-
-        return $this->decode_response($response);
     }
 
-    private function get_wp_info()
+    private function get_wp_info(): array
     {
         $info = [];
         $info['version'] = get_bloginfo('version');
@@ -47,7 +45,7 @@ abstract class AbstractLinkServer
         return $info;
     }
 
-    private function get_server_info()
+    private function get_server_info(): array
     {
         global $wpdb;
 
@@ -59,7 +57,7 @@ abstract class AbstractLinkServer
         return $info;
     }
 
-    private function get_theme_info()
+    private function get_theme_info(): array
     {
         $info = [];
         $theme = wp_get_theme();
@@ -75,7 +73,7 @@ abstract class AbstractLinkServer
         return $info;
     }
 
-    private function get_plugin_info()
+    private function get_plugin_info(): array
     {
         if (! function_exists('get_plugins')) {
             include ABSPATH . '/wp-admin/includes/plugin.php';
@@ -93,23 +91,5 @@ abstract class AbstractLinkServer
         }
 
         return $info;
-    }
-
-    protected function decode_response($response = [])
-    {
-        if (is_wp_error($response)) {
-            return false;
-        }
-
-        if (wp_remote_retrieve_response_code($response) != 200) {
-            return false;
-        }
-
-        $data = json_decode(wp_remote_retrieve_body($response), true);
-        if (empty($data)) {
-            return false;
-        }
-
-        return $data;
     }
 }

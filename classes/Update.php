@@ -4,7 +4,7 @@ namespace RY\WooCommerce;
 
 defined('ABSPATH') or exit;
 
-use RY\General\V20261116\Logs;
+use RY\General\V20261201\Logs;
 
 final class Update
 {
@@ -348,8 +348,8 @@ final class Update
             Main::delete_option('ntp_time_error');
         }
 
-        if (version_compare($now_version, '2026.11.24', '<')) {
-            Main::update_option('version', '2026.11.24', true);
+        if (version_compare($now_version, '2026.12.1', '<')) {
+            Main::update_option('version', '2026.12.1', true);
         }
     }
 }

@@ -1,7 +1,7 @@
 <?php defined('ABSPATH') or exit; ?>
 
 <?php
-use RY\General\V20261116\Utils;
+use RY\General\V20261201\Utils;
 
 ?>
 
@@ -59,6 +59,7 @@ while (!feof($fp)) {
 ?>
 </div>
 
+<?php if (current_user_can('export')) { ?>
 <a href="<?php echo esc_url(Utils::the_action_link('general-logs', 'dl-log', [
     'group' => $current_group,
     'log' => $current_log,
@@ -69,6 +70,8 @@ while (!feof($fp)) {
     'log' => $current_log,
 ])); ?>" class="button"><?php esc_html_e('Delete Permanently', 'ry-woocommerce-tools'); ?></a>
 &emsp;
+<?php } ?>
+
 <?php echo esc_html(sprintf(
     /* translators: %d: Number of days */
     __('Log file will delete after %d days', 'ry-woocommerce-tools'),

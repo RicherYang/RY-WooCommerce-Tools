@@ -1,10 +1,10 @@
 <?php
 
-namespace RY\General\V20261116\ActionScheduler;
+namespace RY\General\V20261201\ActionScheduler;
 
 defined('ABSPATH') or exit;
 
-use RY\General\V20261116\ActionScheduler\ListTable;
+use RY\General\V20261201\ActionScheduler\ListTable;
 
 final class View extends \ActionScheduler_AdminView
 {

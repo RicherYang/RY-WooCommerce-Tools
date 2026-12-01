@@ -1,11 +1,11 @@
 <?php
 
-namespace RY\General\V20261116\Page;
+namespace RY\General\V20261201\Page;
 
 defined('ABSPATH') or exit;
 
-use RY\General\V20261116\AbstractAdminPage;
-use RY\General\V20261116\Utils;
+use RY\General\V20261201\AbstractAdminPage;
+use RY\General\V20261201\Utils;
 
 final class Option extends AbstractAdminPage
 {

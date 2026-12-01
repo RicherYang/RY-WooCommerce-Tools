@@ -1,20 +1,16 @@
 <?php
 
-namespace RY\General\V20261116;
+namespace RY\General\V20261201;
 
 defined('ABSPATH') or exit;
 
 class Logs
 {
-    public static function add_action(): void
-    {
-        add_action('RY_GENERAL_cleanup_logs', [__CLASS__, 'cleanup_logs']);
-    }
-
     public static function cleanup_logs(): void
     {
-        $delete_time = current_datetime();
-        $delete_time = $delete_time->sub(new \DateInterval('P' . intval(apply_filters('ry-plugin/delete_time_days', 30)) . 'D'));
+        $delete_time = new \DateTime('now', wp_timezone());
+        $delete_time->setTime(0, 0, 0, 0);
+        $delete_time->sub(new \DateInterval('P' . intval(apply_filters('ry-plugin/delete_time_days', 30)) . 'D'));
         $delete_time = $delete_time->getTimestamp();
 
         $delete_log = [];
@@ -44,6 +40,7 @@ class Logs
         if (!is_dir($file_path)) {
             wp_mkdir_p($file_path);
         }
+        $file_path = realpath($file_path);
         if (!is_file($file_path . '/.htaccess')) {
             @file_put_contents($file_path . '/.htaccess', 'deny from all');
         }
@@ -51,7 +48,7 @@ class Logs
             @file_put_contents($file_path . '/index.html', '');
         }
 
-        return realpath($file_path) . DIRECTORY_SEPARATOR;
+        return $file_path . DIRECTORY_SEPARATOR;
     }
 
     public static function get_log_path(string $handle): string

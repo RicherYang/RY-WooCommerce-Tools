@@ -1,6 +1,6 @@
 <?php
 
-namespace RY\General\V20261116\ActionScheduler;
+namespace RY\General\V20261201\ActionScheduler;
 
 defined('ABSPATH') or exit;
 
