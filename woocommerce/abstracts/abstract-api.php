@@ -49,7 +49,6 @@ abstract class RY_WT_Api
         static $added = false;
         if (!$added) {
             add_filter('woocommerce_store_api_rate_limit_options', function ($options) {
-                var_dump(1);
                 $options['enabled'] = true;
                 $options['limit'] = 6;
                 $options['seconds'] = $this->rate_limit_seconds;

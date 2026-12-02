@@ -348,8 +348,8 @@ final class Update
             Main::delete_option('ntp_time_error');
         }
 
-        if (version_compare($now_version, '2026.12.1', '<')) {
-            Main::update_option('version', '2026.12.1', true);
+        if (version_compare($now_version, '2026.12.2', '<')) {
+            Main::update_option('version', '2026.12.2', true);
         }
     }
 }
