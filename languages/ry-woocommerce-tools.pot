@@ -2,7 +2,7 @@
 # This file is distributed under the GPLv3.
 msgid ""
 msgstr ""
-"Project-Id-Version: RY Tools for WooCommerce 2026.11.7\n"
+"Project-Id-Version: RY Tools for WooCommerce 2026.12.2\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/ry-woocommerce-tools\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -80,16 +80,16 @@ msgstr ""
 msgid "Details"
 msgstr ""
 
-#: includes/ry-general/Page/html/log-info.php:65
+#: includes/ry-general/Page/html/log-info.php:66
 msgid "Download"
 msgstr ""
 
-#: includes/ry-general/Page/html/log-info.php:70
+#: includes/ry-general/Page/html/log-info.php:71
 msgid "Delete Permanently"
 msgstr ""
 
 #. translators: %d: Number of days
-#: includes/ry-general/Page/html/log-info.php:74
+#: includes/ry-general/Page/html/log-info.php:77
 #, php-format
 msgid "Log file will delete after %d days"
 msgstr ""
@@ -130,11 +130,11 @@ msgstr ""
 msgid "No logs found."
 msgstr ""
 
-#: includes/ry-general/Page/Logs.php:158
+#: includes/ry-general/Page/Logs.php:161
 msgid "Delete successful."
 msgstr ""
 
-#: includes/ry-general/Page/Logs.php:165
+#: includes/ry-general/Page/Logs.php:168
 msgid "Delete failed."
 msgstr ""
 
@@ -174,6 +174,20 @@ msgstr ""
 
 #: templates/cart/cart-choose-cvs.php:34
 msgid "Store telephone:"
+msgstr ""
+
+#. translators: %s: provider.
+#: templates/emails/callback-check-failed-limited.php:23
+#: templates/emails/plain/callback-check-failed-limited.php:22
+#, php-format
+msgid "Callback check failed for provider %s."
+msgstr ""
+
+#. translators: %d: seconds.
+#: templates/emails/callback-check-failed-limited.php:28
+#: templates/emails/plain/callback-check-failed-limited.php:25
+#, php-format
+msgid "All callback will blocked in %d seconds."
 msgstr ""
 
 #: templates/emails/customer-cvs-store.php:22
@@ -334,7 +348,7 @@ msgstr ""
 msgid "CVS code"
 msgstr ""
 
-#: woocommerce/abstracts/abstract-api.php:101
+#: woocommerce/abstracts/abstract-api.php:112
 msgid "Please wait.<br>Getting checkout info."
 msgstr ""
 
@@ -628,8 +642,33 @@ msgid "Resend at cvs notification"
 msgstr ""
 
 #: woocommerce/countries.php:68
-#: woocommerce/shipping.php:194
+#: woocommerce/shipping.php:200
 msgid "required"
+msgstr ""
+
+#: woocommerce/emails/callback-check-failed-limited.php:11
+#: woocommerce/emails/callback-check-failed-limited.php:34
+msgid "Callback check failed limited"
+msgstr ""
+
+#: woocommerce/emails/callback-check-failed-limited.php:12
+msgid "Notifies admins when callback check failed is limited."
+msgstr ""
+
+#: woocommerce/emails/callback-check-failed-limited.php:29
+msgid "[{site_title}]: \"{provider}\" Callback check failed limited"
+msgstr ""
+
+#: woocommerce/emails/callback-check-failed-limited.php:95
+#: woocommerce/emails/gateway-paid-order-failed.php:96
+msgid "Recipient(s)"
+msgstr ""
+
+#. translators: %s: admin email
+#: woocommerce/emails/callback-check-failed-limited.php:98
+#: woocommerce/emails/gateway-paid-order-failed.php:99
+#, php-format
+msgid "Enter recipients (comma separated) for this email. Defaults to %s."
 msgstr ""
 
 #: woocommerce/emails/gateway-paid-order-failed.php:11
@@ -646,16 +685,6 @@ msgstr ""
 
 #: woocommerce/emails/gateway-paid-order-failed.php:35
 msgid "Order gateway failed: #{order_number}"
-msgstr ""
-
-#: woocommerce/emails/gateway-paid-order-failed.php:96
-msgid "Recipient(s)"
-msgstr ""
-
-#. translators: %s: admin email
-#: woocommerce/emails/gateway-paid-order-failed.php:99
-#, php-format
-msgid "Enter recipients (comma separated) for this email. Defaults to %s."
 msgstr ""
 
 #: woocommerce/emails/shipping-customer-cvs-store.php:13
@@ -1433,42 +1462,44 @@ msgstr ""
 msgid "Need API key information for connect to provider server."
 msgstr ""
 
-#: woocommerce/gateways/ecpay/includes/gateway-response.php:90
-#: woocommerce/gateways/newebpay/includes/gateway-response.php:116
-#: woocommerce/gateways/payuni/includes/gateway-response.php:115
-#: woocommerce/gateways/smilepay/includes/gateway-response.php:169
+#: woocommerce/gateways/ecpay/includes/gateway-response.php:66
+#: woocommerce/gateways/ecpay/includes/payment-gateway.php:27
+#: woocommerce/shipping/ecpay/includes/shipping-response.php:142
+msgid "ECPay"
+msgstr ""
+
+#: woocommerce/gateways/ecpay/includes/gateway-response.php:109
+#: woocommerce/gateways/newebpay/includes/gateway-response.php:135
+#: woocommerce/gateways/payuni/includes/gateway-response.php:134
+#: woocommerce/gateways/smilepay/includes/gateway-response.php:175
 msgid "Payment send failed due to TradeNo mismatch."
 msgstr ""
 
-#: woocommerce/gateways/ecpay/includes/gateway-response.php:120
+#: woocommerce/gateways/ecpay/includes/gateway-response.php:139
 msgid "ECPay payment completed"
 msgstr ""
 
 #. translators: %d number of periods
-#: woocommerce/gateways/ecpay/includes/gateway-response.php:126
-#: woocommerce/gateways/newebpay/includes/gateway-response.php:194
-#: woocommerce/gateways/payuni/includes/gateway-response.php:138
+#: woocommerce/gateways/ecpay/includes/gateway-response.php:145
+#: woocommerce/gateways/newebpay/includes/gateway-response.php:213
+#: woocommerce/gateways/payuni/includes/gateway-response.php:157
 #, php-format
 msgid "Credit installment to %d"
 msgstr ""
 
 #. translators: 1: Error status code 2: Error status message
-#: woocommerce/gateways/ecpay/includes/gateway-response.php:187
-#: woocommerce/gateways/newebpay/includes/gateway-response.php:247
-#: woocommerce/gateways/payuni/includes/gateway-response.php:187
+#: woocommerce/gateways/ecpay/includes/gateway-response.php:206
+#: woocommerce/gateways/newebpay/includes/gateway-response.php:266
+#: woocommerce/gateways/payuni/includes/gateway-response.php:206
 #, php-format
 msgid "Unknown payment status: %1$s (%2$s)"
 msgstr ""
 
-#: woocommerce/gateways/ecpay/includes/gateway-response.php:193
-#: woocommerce/gateways/newebpay/includes/gateway-response.php:233
-#: woocommerce/gateways/payuni/includes/gateway-response.php:173
-#: woocommerce/gateways/smilepay/includes/gateway-response.php:147
+#: woocommerce/gateways/ecpay/includes/gateway-response.php:212
+#: woocommerce/gateways/newebpay/includes/gateway-response.php:252
+#: woocommerce/gateways/payuni/includes/gateway-response.php:192
+#: woocommerce/gateways/smilepay/includes/gateway-response.php:153
 msgid "Payment failed within paid order"
-msgstr ""
-
-#: woocommerce/gateways/ecpay/includes/payment-gateway.php:27
-msgid "ECPay"
 msgstr ""
 
 #: woocommerce/gateways/ecpay/includes/settings/admin-settings.php:15
@@ -1720,18 +1751,19 @@ msgstr ""
 msgid "NewebPay gateway options"
 msgstr ""
 
+#: woocommerce/gateways/newebpay/includes/gateway-response.php:77
+#: woocommerce/gateways/newebpay/includes/payment-gateway.php:27
+msgid "NewebPay"
+msgstr ""
+
 #. translators: 1: Store name 2: Store ID
-#: woocommerce/gateways/newebpay/includes/gateway-response.php:144
+#: woocommerce/gateways/newebpay/includes/gateway-response.php:163
 #, php-format
 msgid "CVS store %1$s (%2$s)"
 msgstr ""
 
-#: woocommerce/gateways/newebpay/includes/gateway-response.php:188
+#: woocommerce/gateways/newebpay/includes/gateway-response.php:207
 msgid "NewebPay payment completed"
-msgstr ""
-
-#: woocommerce/gateways/newebpay/includes/payment-gateway.php:27
-msgid "NewebPay"
 msgstr ""
 
 #: woocommerce/gateways/newebpay/includes/settings/admin-settings.php:63
@@ -1782,7 +1814,11 @@ msgstr ""
 msgid "PAYUNi gateway options"
 msgstr ""
 
-#: woocommerce/gateways/payuni/includes/gateway-response.php:132
+#: woocommerce/gateways/payuni/includes/gateway-response.php:77
+msgid "PayUni"
+msgstr ""
+
+#: woocommerce/gateways/payuni/includes/gateway-response.php:151
 msgid "PAYUNi payment completed"
 msgstr ""
 
@@ -1846,17 +1882,19 @@ msgid "SmilePay gateway options"
 msgstr ""
 
 #. translators: %1$s Error messade, %2$d Error messade ID
-#: woocommerce/gateways/smilepay/includes/gateway-api.php:114
+#: woocommerce/gateways/smilepay/includes/gateway-api.php:116
 #, php-format
 msgid "Get Smilepay code error: %1$s (%2$d)"
 msgstr ""
 
-#: woocommerce/gateways/smilepay/includes/gateway-response.php:138
-msgid "SmilePay payment completed"
+#: woocommerce/gateways/smilepay/includes/gateway-response.php:93
+#: woocommerce/gateways/smilepay/includes/payment-gateway.php:29
+#: woocommerce/shipping/smilepay/includes/shipping-response.php:110
+msgid "SmilePay"
 msgstr ""
 
-#: woocommerce/gateways/smilepay/includes/payment-gateway.php:29
-msgid "SmilePay"
+#: woocommerce/gateways/smilepay/includes/gateway-response.php:144
+msgid "SmilePay payment completed"
 msgstr ""
 
 #: woocommerce/gateways/smilepay/includes/settings/admin-settings.php:63
@@ -1925,7 +1963,7 @@ msgid_plural "Transporting <span class=\"count\">(%s)</span>"
 msgstr[0] ""
 msgstr[1] ""
 
-#: woocommerce/shipping.php:195
+#: woocommerce/shipping.php:201
 msgid "optional"
 msgstr ""
 
@@ -2131,7 +2169,7 @@ msgid "Print"
 msgstr ""
 
 #. translators: 1: Shipping ID 2: Old status mag 3: Old status no 4: New status mag 5: New status no
-#: woocommerce/shipping/ecpay/includes/shipping-response.php:164
+#: woocommerce/shipping/ecpay/includes/shipping-response.php:182
 #, php-format
 msgid "%1$s shipping status from %2$s(%3$d) to %4$s(%5$d)"
 msgstr ""
@@ -2403,7 +2441,7 @@ msgid "Get no"
 msgstr ""
 
 #. translators: 1: ECPay ID 2: Old status no 3: New status no
-#: woocommerce/shipping/smilepay/includes/shipping-response.php:218
+#: woocommerce/shipping/smilepay/includes/shipping-response.php:224
 #, php-format
 msgid "%1$s shipping status from %2$s to %3$s"
 msgstr ""

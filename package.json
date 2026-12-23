@@ -5,8 +5,8 @@
     "author": "Richer Yang",
     "private": true,
     "devDependencies": {
-        "@wordpress/i18n": "7.1.0",
-        "@wordpress/scripts": "37.1.0"
+        "@wordpress/i18n": "7.4.1",
+        "@wordpress/scripts": "38.0.1"
     },
     "scripts": {
         "start": "wp-scripts start",
@@ -20,8 +20,7 @@
     },
     "allowScripts": {
         "@parcel/watcher@2.6.0": true,
-        "core-js@3.51.0": true,
-        "core-js-pure@3.51.0": true,
-        "unrs-resolver@1.12.2": true
+        "core-js@3.52.0": true,
+        "core-js-pure@3.52.0": true
     }
 }
