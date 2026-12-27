@@ -1,4 +1,5 @@
 .npmrc
+.pcpignore
 node_modules
 package-lock.json
 /includes/vendor

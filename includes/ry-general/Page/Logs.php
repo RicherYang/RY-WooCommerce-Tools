@@ -69,7 +69,7 @@ final class Logs extends AbstractAdminPage
     public function output_page(): void
     {
         ksort($this->log_list);
-        $current_group = sanitize_title(wp_unslash($_GET['group'] ?? ''));
+        $current_group = sanitize_title(wp_unslash($_GET['group'] ?? '')); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
         if (!isset($this->log_list[$current_group])) {
             $current_group = count($this->log_list) ? array_key_first($this->log_list) : '';
         }
@@ -83,7 +83,7 @@ final class Logs extends AbstractAdminPage
         }
 
         krsort($this->log_list[$current_group]);
-        $current_log = sanitize_title(wp_unslash($_GET['log'] ?? ''));
+        $current_log = sanitize_title(wp_unslash($_GET['log'] ?? '')); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
         if (!isset($this->log_list[$current_group][$current_log])) {
             $current_log = array_key_first($this->log_list[$current_group]);
         }

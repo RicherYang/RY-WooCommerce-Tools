@@ -14,12 +14,12 @@ abstract class AbstractLinkServer
 
     public function send_tracking(): void
     {
-        @set_time_limit(30);
+        @set_time_limit(30); // phpcs:ignore Squiz.PHP.DiscouragedFunctions.Discouraged
 
         wp_remote_post($this->api_url . 'tracking', [
             'timeout' => 20,
             'httpversion' => '1.1',
-            'user-agent' => apply_filters('http_headers_useragent', 'RY/' . date('Y.m')),
+            'user-agent' => apply_filters('http_headers_useragent', 'RY/' . gmdate('Y.m')),
             'headers' => [
                 'Content-Type' => 'application/json;charset=' . get_bloginfo('charset'),
             ],
@@ -52,7 +52,7 @@ abstract class AbstractLinkServer
         $info = [];
         $info['php_version'] = PHP_VERSION;
         $info['php_timezone'] = date_default_timezone_get();
-        $info['db_version'] = $wpdb->get_var('SELECT VERSION()');
+        $info['db_version'] = $wpdb->get_var('SELECT VERSION()'); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery , WordPress.DB.DirectDatabaseQuery.NoCaching
 
         return $info;
     }

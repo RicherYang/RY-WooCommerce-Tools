@@ -67,7 +67,7 @@ abstract class RY_WT_PAYUNi_Api extends RY_WT_Api
         return wp_remote_post($url, [
             'timeout' => $timeout,
             'httpversion' => '1.1',
-            'user-agent' => apply_filters('http_headers_useragent', 'RY/' . date('Y.m')),
+            'user-agent' => apply_filters('http_headers_useragent', 'RY/' . gmdate('Y.m')),
             'body' => $args,
         ]);
     }

@@ -107,8 +107,8 @@ abstract class AbstractBasic
     {
         global $wp;
 
-        if (!empty($_GET['ry-api'])) {
-            $wp->query_vars['ry-api'] = sanitize_key(wp_unslash($_GET['ry-api']));
+        if (!empty($_GET['ry-api'])) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+            $wp->query_vars['ry-api'] = sanitize_key(wp_unslash($_GET['ry-api'])); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
         }
 
         if (!empty($wp->query_vars['ry-api'])) {

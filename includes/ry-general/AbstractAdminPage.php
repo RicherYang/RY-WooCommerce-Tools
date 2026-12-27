@@ -39,11 +39,11 @@ abstract class AbstractAdminPage
 
     public static function admin_action(): void
     {
-        $action = wp_unslash($_REQUEST['action'] ?? '');
+        $action = wp_unslash($_REQUEST['action'] ?? ''); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
         if ($action === sanitize_key($action)) {
             check_ajax_referer($action, '_wpnonce');
 
-            $real_action = wp_unslash($_REQUEST['ry-action'] ?? '');
+            $real_action = wp_unslash($_REQUEST['ry-action'] ?? ''); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
             if ($real_action === sanitize_key($real_action)) {
                 $real_action = str_replace('-', '_', $real_action);
             } else {
