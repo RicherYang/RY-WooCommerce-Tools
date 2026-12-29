@@ -6,7 +6,7 @@ final class RY_ECPay_Shipping_Meta_Box extends RY_WT_Meta_Box
 {
     public static function add_meta_box($post_type, $data_object): void
     {
-        if ('shop_order' === $post_type || 'woocommerce_page_wc-orders' === $post_type) {
+        if (in_array($post_type, ['shop_order', 'woocommerce_page_wc-orders'], true)) {
             $order = self::get_order_object($data_object);
 
             foreach ($order->get_items('shipping') as $shipping_item) {
@@ -21,6 +21,8 @@ final class RY_ECPay_Shipping_Meta_Box extends RY_WT_Meta_Box
 
     public static function output($data_object): void
     {
+        self::load_nonce();
+
         include_once RY_WT_PLUGIN_DIR . 'woocommerce/shipping/ecpay/includes/shipping-list-table.php';
 
         $order = self::get_order_object($data_object);

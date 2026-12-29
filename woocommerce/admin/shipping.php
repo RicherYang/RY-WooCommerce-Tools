@@ -33,21 +33,15 @@ final class RY_WT_WC_Admin_Shipping
 
     public function add_scripts()
     {
-        $asset_info = include RY_WT_PLUGIN_DIR . 'assets/admin/ry-shipping.asset.php';
+        $screen = get_current_screen();
+        $screen_id = $screen ? $screen->id : '';
 
-        wp_enqueue_script('ry-admin-shipping', RY_WT_PLUGIN_URL . 'assets/admin/ry-shipping.js', $asset_info['dependencies'], $asset_info['version'], true);
-        wp_localize_script('ry-admin-shipping', 'RyAdminShippingParams', [
-            '_nonce' => [
-                'get' => wp_create_nonce('get-shipping-note'),
-                'delete' => wp_create_nonce('delete-shipping-info'),
-                'smilepay' => wp_create_nonce('smilepay-shipping-no'),
-            ],
-            'i18n' => [
-                'delete_shipping_info' => __('It only delete the information at website.', 'ry-woocommerce-tools'),
-            ],
-        ]);
+        if (in_array($screen_id, ['woocommerce_page_wc-settings', 'woocommerce_page_wc-orders', 'admin_page_wc-orders', 'edit-shop_order'], true)) {
+            $asset_info = include RY_WT_PLUGIN_DIR . 'assets/admin/ry-shipping.asset.php';
 
-        wp_enqueue_style('ry-admin-shipping', RY_WT_PLUGIN_URL . 'assets/admin/ry-shipping.css', [], $asset_info['version']);
+            wp_enqueue_script('ry-admin-shipping', RY_WT_PLUGIN_URL . 'assets/admin/ry-shipping.js', $asset_info['dependencies'], $asset_info['version'], true);
+            wp_enqueue_style('ry-admin-shipping', RY_WT_PLUGIN_URL . 'assets/admin/ry-shipping.css', [], $asset_info['version']);
+        }
     }
 
     public function save_order_update($order_ID)
