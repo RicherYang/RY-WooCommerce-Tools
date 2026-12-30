@@ -5,7 +5,7 @@ Tags: woocommerce, payment, gateway, shipping
 Requires at least: 7.0
 Requires PHP: 8.2
 Tested up to: 7.1
-Stable tag: 2026.12.29
+Stable tag: 2026.12.30
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.txt
 
@@ -39,6 +39,9 @@ Please visit the [plugin forum page](https://ry-plugin.com/ry-woocommerce-tools/
 3. SmilePay gateway global settings.
 
 == Changelog ==
+
+= 2026.12.30 =
+* 修正 - 綠界後台物流動作失效問題。
 
 = 2026.12.29 =
 * 修正 - 後台動作驗證碼可能洩漏風險。 ( 感謝 Ugur Celik / GitHub @ucsurf 回報 )

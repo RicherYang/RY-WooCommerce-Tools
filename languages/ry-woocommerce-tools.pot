@@ -2,7 +2,7 @@
 # This file is distributed under the GPLv3.
 msgid ""
 msgstr ""
-"Project-Id-Version: RY Tools for WooCommerce 2026.12.2\n"
+"Project-Id-Version: RY Tools for WooCommerce 2026.12.29\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/ry-woocommerce-tools\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -352,8 +352,12 @@ msgstr ""
 msgid "Please wait.<br>Getting checkout info."
 msgstr ""
 
+#: woocommerce/abstracts/abstract-meta-box.php:33
+msgid "It only delete the information at website."
+msgstr ""
+
 #: woocommerce/abstracts/abstract-shipping-model.php:14
-#: woocommerce/admin/shipping.php:98
+#: woocommerce/admin/shipping.php:92
 msgid "Phone"
 msgstr ""
 
@@ -605,39 +609,36 @@ msgctxt "box size"
 msgid "150 cm"
 msgstr ""
 
-#: woocommerce/admin/settings/ry-tools-settings.php:254
+#. translators: %s: calculate shipping fee inforamtion page URL
+#: woocommerce/admin/settings/ry-tools-settings.php:255
 #, php-format
 msgid "By Product: Calculate box size based on product dimensions. <a href=\"%s\">More information</a>."
 msgstr ""
 
-#: woocommerce/admin/shipping.php:46
-msgid "It only delete the information at website."
-msgstr ""
-
-#: woocommerce/admin/shipping.php:81
+#: woocommerce/admin/shipping.php:75
 #: woocommerce/shipping/ecpay/includes/shipping-list-table.php:17
 #: woocommerce/shipping/newebpay/includes/shipping-list-table.php:28
 #: woocommerce/shipping/smilepay/includes/shipping-list-table.php:31
 msgid "Store ID"
 msgstr ""
 
-#: woocommerce/admin/shipping.php:85
+#: woocommerce/admin/shipping.php:79
 msgid "Store Name"
 msgstr ""
 
-#: woocommerce/admin/shipping.php:89
+#: woocommerce/admin/shipping.php:83
 msgid "Store Address"
 msgstr ""
 
-#: woocommerce/admin/shipping.php:93
+#: woocommerce/admin/shipping.php:87
 msgid "Store Telephone"
 msgstr ""
 
-#: woocommerce/admin/shipping.php:119
+#: woocommerce/admin/shipping.php:113
 msgid "Complete"
 msgstr ""
 
-#: woocommerce/admin/shipping.php:138
+#: woocommerce/admin/shipping.php:132
 msgid "Resend at cvs notification"
 msgstr ""
 
@@ -2194,8 +2195,8 @@ msgstr ""
 msgid "ECPay shipping home Tcat"
 msgstr ""
 
-#: woocommerce/shipping/ecpay/shipping.php:267
-#: woocommerce/shipping/ecpay/shipping.php:269
+#: woocommerce/shipping/ecpay/shipping.php:254
+#: woocommerce/shipping/ecpay/shipping.php:256
 msgid "No convenience store has been chosen."
 msgstr ""
 
